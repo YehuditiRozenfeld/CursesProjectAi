@@ -1,0 +1,86 @@
+<section class="page">
+  <p class="loading" *ngIf="loading">טוען...</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <ng-container *ngIf="!loading && course">
+    <div class="page-header">
+      <div>
+        <a class="back" routerLink="/courses">→ חזרה לרשימת הקורסים</a>
+        <h1>{{ course.name }}</h1>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-secondary" [routerLink]="['/courses', course.id, 'edit']">עריכת קורס</a>
+        <button class="btn btn-danger" type="button" (click)="deleteCourse()">מחיקת קורס</button>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <p class="description">{{ course.description || '—' }}</p>
+      <dl class="meta">
+        <div><dt>מורה</dt><dd>{{ course.teacherName }}</dd></div>
+        <div><dt>יום</dt><dd>{{ course.dayOfWeek }}</dd></div>
+        <div><dt>שעה</dt><dd>{{ course.startTime }}</dd></div>
+        <div><dt>נרשמות</dt><dd>{{ course.registeredCount }} / {{ course.maxRegistrations }}</dd></div>
+      </dl>
+      <span class="badge" [class.badge-open]="!course.isFull" [class.badge-full]="course.isFull">
+        {{ course.isFull ? 'הקורס מלא - לא ניתן להוסיף נרשמות' : 'פתוח לרישום' }}
+      </span>
+    </div>
+
+    <p class="success" *ngIf="actionMessage">{{ actionMessage }}</p>
+    <p class="error" *ngIf="actionError">{{ actionError }}</p>
+
+    <div class="registration-form" *ngIf="!course.isFull">
+      <h2>הוספת נרשמת</h2>
+      <form (ngSubmit)="addRegistration()">
+        <div class="form-row">
+          <label>
+            שם מלא
+            <input type="text" name="fullName" [(ngModel)]="newRegistration.fullName" required />
+          </label>
+          <label>
+            טלפון
+            <input type="text" name="phone" [(ngModel)]="newRegistration.phone" required />
+          </label>
+          <label>
+            הערה
+            <input type="text" name="note" [(ngModel)]="newRegistration.note" />
+          </label>
+        </div>
+        <button class="btn btn-primary" type="submit" [disabled]="submitting">הוספת נרשמת</button>
+      </form>
+    </div>
+
+    <p class="full-notice" *ngIf="course.isFull">הקורס מלא - לא ניתן להוסיף נרשמות</p>
+
+    <div class="registrations">
+      <h2>רשימת נרשמות ({{ course.registrations.length }})</h2>
+      <p class="empty" *ngIf="course.registrations.length === 0">אין נרשמות לקורס זה</p>
+
+      <table *ngIf="course.registrations.length > 0">
+        <thead>
+          <tr>
+            <th>שם מלא</th>
+            <th>טלפון</th>
+            <th>הערה</th>
+            <th>תאריך רישום</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let reg of course.registrations">
+            <td>{{ reg.fullName }}</td>
+            <td>{{ reg.phone }}</td>
+            <td>{{ reg.note || '—' }}</td>
+            <td>{{ reg.registeredAt | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              <button class="btn btn-danger btn-sm" type="button" (click)="deleteRegistration(reg.id, reg.fullName)">
+                מחיקה
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
+</section>

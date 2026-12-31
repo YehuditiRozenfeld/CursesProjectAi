@@ -1,0 +1,46 @@
+<section class="page">
+  <div class="page-header">
+    <h1>קורסים</h1>
+    <a class="btn btn-primary" routerLink="/courses/new">הוספת קורס</a>
+  </div>
+
+  <div class="search-bar">
+    <input
+      type="text"
+      [(ngModel)]="search"
+      (ngModelChange)="onSearch()"
+      placeholder="חיפוש לפי שם קורס..."
+      aria-label="חיפוש לפי שם קורס" />
+    <button class="btn btn-secondary" type="button" (click)="clearSearch()" *ngIf="search">ניקוי</button>
+  </div>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+  <p class="loading" *ngIf="loading">טוען...</p>
+
+  <p class="empty" *ngIf="!loading && !error && courses.length === 0">לא נמצאו קורסים</p>
+
+  <div class="course-grid" *ngIf="!loading && courses.length > 0">
+    <article class="course-card" *ngFor="let course of courses" [class.full]="course.isFull">
+      <div class="card-head">
+        <h2>{{ course.name }}</h2>
+        <span class="badge" [class.badge-open]="!course.isFull" [class.badge-full]="course.isFull">
+          {{ course.isFull ? 'מלא' : 'פתוח לרישום' }}
+        </span>
+      </div>
+
+      <p class="description">{{ course.description || '—' }}</p>
+
+      <dl class="meta">
+        <div><dt>מורה</dt><dd>{{ course.teacherName }}</dd></div>
+        <div><dt>יום</dt><dd>{{ course.dayOfWeek }}</dd></div>
+        <div><dt>שעה</dt><dd>{{ course.startTime }}</dd></div>
+        <div><dt>נרשמות</dt><dd>{{ course.registeredCount }} / {{ course.maxRegistrations }}</dd></div>
+      </dl>
+
+      <div class="card-actions">
+        <a class="btn btn-primary" [routerLink]="['/courses', course.id]">פרטים ורישום</a>
+        <a class="btn btn-secondary" [routerLink]="['/courses', course.id, 'edit']">עריכה</a>
+      </div>
+    </article>
+  </div>
+</section>

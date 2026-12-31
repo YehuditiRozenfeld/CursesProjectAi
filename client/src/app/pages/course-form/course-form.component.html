@@ -1,0 +1,52 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <a class="back" routerLink="/courses">→ חזרה לרשימת הקורסים</a>
+      <h1>{{ isEdit ? 'עריכת קורס' : 'הוספת קורס חדש' }}</h1>
+    </div>
+  </div>
+
+  <p class="loading" *ngIf="loading">טוען...</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <form class="form-card" *ngIf="!loading" (ngSubmit)="save()">
+    <label>
+      שם הקורס *
+      <input type="text" name="name" [(ngModel)]="form.name" required />
+    </label>
+
+    <label>
+      תיאור
+      <textarea name="description" rows="3" [(ngModel)]="form.description"></textarea>
+    </label>
+
+    <div class="form-row">
+      <label>
+        שם המורה *
+        <input type="text" name="teacherName" [(ngModel)]="form.teacherName" required />
+      </label>
+      <label>
+        יום בשבוע *
+        <input type="text" name="dayOfWeek" [(ngModel)]="form.dayOfWeek" required />
+      </label>
+    </div>
+
+    <div class="form-row">
+      <label>
+        שעת התחלה *
+        <input type="time" name="startTime" [(ngModel)]="form.startTime" required />
+      </label>
+      <label>
+        מספר מקומות מקסימלי *
+        <input type="number" name="maxRegistrations" min="1" [(ngModel)]="form.maxRegistrations" required />
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit" [disabled]="saving">
+        {{ isEdit ? 'שמירת שינויים' : 'יצירת קורס' }}
+      </button>
+      <a class="btn btn-secondary" routerLink="/courses">ביטול</a>
+    </div>
+  </form>
+</section>
